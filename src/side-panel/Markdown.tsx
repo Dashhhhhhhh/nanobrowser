@@ -5,9 +5,12 @@ import { Children, isValidElement, useState } from 'react';
 import type { ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
+import rehypeKatex from 'rehype-katex';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
 import { t } from '@src/ui/i18n';
+import 'katex/dist/katex.min.css';
 
 const SCHEMES = new Set(['http:', 'https:', 'mailto:']);
 
@@ -195,18 +198,49 @@ const schema = {
   // Ids and names would let answers clobber the panel's own; the default prefixes them, and nothing needs them.
   clobberPrefix: 'md-',
   protocols: { href: ['http', 'https', 'mailto'], src: ['http', 'https'] },
+  attributes: {
+    ...defaultSchema.attributes,
+    // The maths markers survive sanitising so rehype-katex, which runs after it, can find and render them; the
+    // KaTeX markup itself is generated from the sanitised text and never passes through the sanitiser as input.
+    code: [['className', /^language-/, 'math-inline', 'math-display']],
+  },
 };
+
+/**
+ * Models write maths in the LaTeX delimiters the Markdown parser does not know: \[ ... \] for display, \( ... \)
+ * for inline, and sometimes a bare [ ... ] block. Rewrite all three to the $$ ... $$ form remark-math reads. A
+ * bare bracket block counts only when it holds a backslash command, so ordinary bracketed text is untouched.
+ * Single $ ... $ stays off (see remarkMath below): answers talk about money, and "$5 to $6k" is not maths.
+ */
+export function normalizeMath(text: string): string {
+  // A $ inside maths is a literal dollar (a price in a formula), which KaTeX rejects unescaped.
+  const dollars = (inner: string) => inner.replace(/(?<!\\)\$/g, '\\$');
+  const bracketed = text
+    .replace(/\$\$([\s\S]*?)\$\$/g, (_m, inner: string) => `$$${dollars(inner)}$$`)
+    .replace(/\\\[([\s\S]*?)\\\]/g, (_m, inner: string) => `$$${dollars(inner)}$$`)
+    .replace(/\\\(([\s\S]*?)\\\)/g, (_m, inner: string) => `$$${dollars(inner)}$$`);
+  return bracketed
+    .split(/\n{2,}/)
+    .map(block => {
+      const trimmed = block.trim();
+      if (trimmed.startsWith('[') && trimmed.endsWith(']') && /\\[a-zA-Z]/.test(trimmed)) {
+        return `$$${dollars(trimmed.slice(1, -1))}$$`;
+      }
+      return block;
+    })
+    .join('\n\n');
+}
 
 export function Markdown({ text }: { text: string }) {
   return (
     <div className="nb-markdown">
       <ReactMarkdown
         skipHtml
-        remarkPlugins={[remarkGfm]}
-        rehypePlugins={[[rehypeSanitize, schema]]}
+        remarkPlugins={[remarkGfm, [remarkMath, { singleDollarTextMath: false }]]}
+        rehypePlugins={[[rehypeSanitize, schema], rehypeKatex]}
         urlTransform={url => safeUrl(url)}
         components={components}>
-        {text}
+        {normalizeMath(text)}
       </ReactMarkdown>
     </div>
   );
