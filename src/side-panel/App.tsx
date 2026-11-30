@@ -370,7 +370,7 @@ export function App() {
           title={t('panel.website')}
           aria-label={t('panel.website')}
           className="ml-1 flex shrink-0 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent">
-          <LogoMark size={20} />
+          <LogoMark size={20} className={active ? 'nb-squish' : 'nb-wobble-hover'} />
         </a>
         {/* The title is for screen readers only; the header shows the mark and three buttons. */}
         <h1 className="sr-only">{conversation?.title || t('panel.newChat')}</h1>
@@ -425,7 +425,7 @@ export function App() {
       ) : (
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
           <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
-            {state.loaded ? <LogoMark size={40} /> : null}
+            {state.loaded ? <LogoMark size={72} className="nb-bob" /> : null}
             {state.loaded ? (
               <p className="max-w-xs text-[24px] font-normal leading-tight text-nb-fg">{t('panel.empty')}</p>
             ) : (
@@ -442,7 +442,7 @@ export function App() {
                     type="button"
                     title={s.title}
                     disabled={!model}
-                    className="max-w-full truncate rounded-full border border-nb-border/60 bg-nb-bg px-4 py-2 text-[15px] text-nb-fg shadow-sm transition-colors hover:bg-nb-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent disabled:opacity-40"
+                    className="nb-press max-w-full truncate rounded-full border border-nb-border/60 bg-nb-bg px-4 py-2 text-[15px] text-nb-fg shadow-sm hover:bg-nb-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent disabled:opacity-40"
                     onClick={s.run}>
                     {s.label}
                   </button>

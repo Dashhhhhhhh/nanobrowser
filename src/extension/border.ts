@@ -137,17 +137,19 @@ export function setBorder(state: BorderState): Promise<void> | void {
     host.style.cssText =
       'all:initial;position:fixed;inset:0;pointer-events:none;z-index:2147483647;display:block;contain:strict';
     const root = host.attachShadow({ mode: 'closed' });
-    const blue = 'rgb(0 115 220 / 0.6)';
-    const violet = 'rgb(124 92 255 / 0.6)';
-    const along = (side: string) => `linear-gradient(${side}, ${violet}, ${blue} 25%, ${blue} 75%, ${violet})`;
+    const goo = 'rgb(34 197 80 / 0.62)';
+    const lime = 'rgb(132 224 60 / 0.62)';
+    const along = (side: string) => `linear-gradient(${side}, ${lime}, ${goo} 25%, ${goo} 75%, ${lime})`;
     root.innerHTML = `<style>
       .glow { position: absolute; inset: 0; transition: opacity 150ms ease; }
       .pulse { position: absolute; inset: 0; animation: breathe 2s ease-in-out infinite alternate; }
       @keyframes breathe { from { opacity: 0.6; } to { opacity: 1; } }
-      @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+      @keyframes goo-flow { from { background-position: 0% 0; } to { background-position: 220% 0; } }
+      @keyframes goo-flow-y { from { background-position: 0 0%; } to { background-position: 0 220%; } }
+      @media (prefers-reduced-motion: reduce) { .pulse, .edge { animation: none; } }
       .edge { position: absolute; }
-      .t, .b { left: 0; right: 0; height: 16px; background: ${along('to right')}; }
-      .l, .r { top: 0; bottom: 0; width: 16px; background: ${along('to bottom')}; }
+      .t, .b { left: 0; right: 0; height: 16px; background: ${along('to right')}; background-size: 220% 100%; animation: goo-flow 3.6s linear infinite; }
+      .l, .r { top: 0; bottom: 0; width: 16px; background: ${along('to bottom')}; background-size: 100% 220%; animation: goo-flow-y 3.6s linear infinite; }
       .t { top: 0; mask-image: linear-gradient(to bottom, #000, transparent); }
       .b { bottom: 0; mask-image: linear-gradient(to top, #000, transparent); }
       .l { left: 0; mask-image: linear-gradient(to right, #000, transparent); }
