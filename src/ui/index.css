@@ -200,6 +200,24 @@ h3 {
   }
 }
 
+@keyframes nb-kf-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94.5% {
+    transform: scaleY(0.06);
+  }
+}
+
+/* Zac's open eye blinks now and then. transform-box makes the SVG group scale around its own centre. */
+.nb-blink {
+  animation: nb-kf-blink 4.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 @keyframes nb-kf-goo {
   0%,
   100% {

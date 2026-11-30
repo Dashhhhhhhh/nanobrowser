@@ -1,6 +1,7 @@
 // Line icons for the panel and the settings page: 24-unit strokes in the text colour, hidden from assistive
 // technology (the button around each one carries the label). Drawn for this project.
 import type { ReactNode, SVGProps } from 'react';
+import { ZacSlime } from './zac-slime';
 
 type IconProps = { size?: number; className?: string };
 
@@ -213,15 +214,16 @@ export const SlantedPinIcon = (p: IconProps) => (
   </Svg>
 );
 
+/** The brand's mark: Zac himself, drawn live by the ZacSlime component (the toolbar icon is the same shapes). */
 export function LogoMark({ size = 20, className = '' }: { size?: number; className?: string }) {
-  return <img src="/icon-128.png" alt="" width={size} height={size} className={`shrink-0 ${className}`} />;
+  return <ZacSlime size={size} className={`shrink-0 ${className}`} />;
 }
 
 /** The brand's horizontal logo: the slime mark and "Zac", set in the interface font so it stays crisp. */
 export function Logo({ height = 28, className = '' }: { height?: number; className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`} style={{ height }}>
-      <img src="/icon-128.png" alt="" width={height} height={height} className="nb-wobble-hover shrink-0" />
+      <ZacSlime size={height} className="nb-wobble-hover shrink-0" />
       <span className="font-bold tracking-tight text-nb-fg" style={{ fontSize: height * 0.72, lineHeight: 1 }}>
         Zac
       </span>
