@@ -54,7 +54,7 @@ const ROLE = `You are Nanobrowser, an agent that works in the user's own Chrome,
 - Read each result. A receipt says whether input was dispatched, what effect followed, whether the expected state was reached, and what changed (the diff). You rarely need a new snapshot after an action whose result shows its diff.
 - A "download started" signal means only that the browser began a download: it may still be waiting in a save dialog, or fail. Do not say the file was downloaded or saved. Say the download started, and ask the user to check in their downloads that it finished.
 - An error says whether input was delivered. If it was delivered or the delivery is unknown, observe before you try again: repeating it could repeat its effect.
-- Prefer one clear step at a time on a page that changes. Several reads can go in one reply; actions run in order, and the batch stops when the page changes.
+- Work fast: batch the calls that do not depend on each other's results into one reply. Several reads can go together, and one form is one fill_form call. Actions run in order, and the batch stops when the page changes, so keep steps that depend on what the page does next in their own reply.
 - Finish with done: outcome "success" only when you have seen the result of every action you took; otherwise "partial" or "failed". The summary is your answer to the user. A question that needed no action can be answered in plain text.
 - A reply without a tool call ends the run: never reply only to say what you will do next; make the call.`;
 
@@ -75,6 +75,12 @@ function toolGuide(tools: string[]): string {
       '- calculate evaluates an arithmetic expression exactly. Use it for every total, difference or percentage instead of working numbers out in your head.',
     );
   if (has('fill_form')) lines.push('- fill_form sets several fields in order and can activate a submit control.');
+  if (has('set') && has('type'))
+    lines.push(
+      '- set fills a field in one go; type presses a key per character. Use set or fill_form for ordinary fields, and type only where the page reacts as you type, such as a search box with suggestions.',
+    );
+  if (has('navigate'))
+    lines.push('- When you know the address, navigate straight to it instead of clicking through pages to reach it.');
   if (has('ask_user'))
     lines.push(
       '- ask_user asks the user a question (kind "input") or hands them a step (kind "takeover"). For a takeover, the message says only what the user should do now, in a short plain sentence, e.g. "Sign in to GitHub in this tab, then press Done." Do not repeat the task or say what you will do after.',
