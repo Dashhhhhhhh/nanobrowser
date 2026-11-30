@@ -1,7 +1,7 @@
-// Zac himself, drawn in code: a glossy green slime with goo drips, one open eye (it blinks), one wink, a toothy
-// grin with its tongue out, rosy cheeks and a little gem on top. There is no picture of Zac anywhere in the
-// extension: these shapes are the only Zac there is. The manifest icons are rasterized from the same artwork
-// (brand/zac-slime.svg), and here the mark is live, so it can squish, bob and blink with the rest of the UI.
+// The Zac mark, drawn in code: a glossy green goo blob with drips, bubbles caught in it and a gloss highlight.
+// No face and no character: just the goo. There is no picture file of the mark anywhere in the extension: these
+// shapes are the only version. The manifest icons are rasterized from the same artwork (brand/zac-slime.svg),
+// and here the mark is live, so it can squish, bob and wobble with the rest of the UI.
 export function ZacSlime({ size = 40, className = '' }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 120 120" className={className} aria-hidden="true" focusable="false">
@@ -21,30 +21,10 @@ export function ZacSlime({ size = 40, className = '' }: { size?: number; classNa
       <circle cx="34" cy="42" r="4" fill="#baffd0" opacity="0.5" />
       <circle cx="89" cy="50" r="3" fill="#baffd0" opacity="0.5" />
       <circle cx="52" cy="28" r="2.5" fill="#baffd0" opacity="0.45" />
+      <circle cx="72" cy="62" r="3.5" fill="#baffd0" opacity="0.4" />
       {/* The gloss on top. */}
       <ellipse cx="42" cy="29" rx="16" ry="8" fill="#ffffff" opacity="0.5" transform="rotate(-24 42 29)" />
       <ellipse cx="29" cy="44" rx="6" ry="3.5" fill="#ffffff" opacity="0.45" transform="rotate(-30 29 44)" />
-      {/* Rosy cheeks. */}
-      <ellipse cx="29" cy="69" rx="7" ry="4.5" fill="#ff8fab" opacity="0.55" />
-      <ellipse cx="91" cy="69" rx="7" ry="4.5" fill="#ff8fab" opacity="0.55" />
-      {/* The open eye, which blinks. */}
-      <g className="nb-blink">
-        <ellipse cx="44" cy="55" rx="8.5" ry="10" fill="#ffffff" />
-        <circle cx="45.5" cy="57" r="5" fill="#123524" />
-        <circle cx="43.5" cy="53" r="2" fill="#ffffff" />
-        <circle cx="47.5" cy="60" r="1.1" fill="#ffffff" />
-      </g>
-      {/* The wink. */}
-      <path d="M76 53 C81 48 88 48 93 53" fill="none" stroke="#123524" strokeWidth="3.4" strokeLinecap="round" />
-      {/* The grin: dark mouth, white teeth, tongue out. */}
-      <path d="M38 67 C48 81 72 81 82 67 C74 75 46 75 38 67 Z" fill="#5b2333" />
-      <polygon points="44,69.5 50,69.5 47,74.5" fill="#ffffff" />
-      <polygon points="54,71 60,71 57,76" fill="#ffffff" />
-      <polygon points="64,71 70,69.5 67,74.5" fill="#ffffff" />
-      <path d="M53 76 C56 85 69 85 72 76 C66 78.5 59 78.5 53 76 Z" fill="#ff7d9c" />
-      {/* The little gem, planted on top. */}
-      <polygon points="60,2 67,9 63,16 57,16 53,9" fill="#7bf1a8" stroke="#0e7a33" strokeWidth="1.6" />
-      <path d="M53 9 H67 M60 2 L57 16 M60 2 L63 16" stroke="#0e7a33" strokeWidth="1" opacity="0.5" fill="none" />
     </svg>
   );
 }

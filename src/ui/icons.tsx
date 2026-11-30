@@ -214,7 +214,7 @@ export const SlantedPinIcon = (p: IconProps) => (
   </Svg>
 );
 
-/** The brand's mark: Zac himself, drawn live by the ZacSlime component (the toolbar icon is the same shapes). */
+/** The brand's mark: the goo blob, drawn live by the ZacSlime component (the toolbar icon is the same shapes). */
 export function LogoMark({ size = 20, className = '' }: { size?: number; className?: string }) {
   return <ZacSlime size={size} className={`shrink-0 ${className}`} />;
 }
