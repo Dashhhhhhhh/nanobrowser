@@ -217,15 +217,14 @@ export function LogoMark({ size = 20, className = '' }: { size?: number; classNa
   return <img src="/icon-128.png" alt="" width={size} height={size} className={`shrink-0 ${className}`} />;
 }
 
-/** The brand's horizontal logo: the mark and "Nanobrowser". */
+/** The brand's horizontal logo: the slime mark and "Zac", set in the interface font so it stays crisp. */
 export function Logo({ height = 28, className = '' }: { height?: number; className?: string }) {
   return (
-    <img
-      src="/brand/logo-horizontal.png"
-      alt="Nanobrowser"
-      height={height}
-      style={{ height, width: 'auto' }}
-      className={className}
-    />
+    <span className={`inline-flex items-center gap-2 ${className}`} style={{ height }}>
+      <img src="/icon-128.png" alt="" width={height} height={height} className="nb-wobble-hover shrink-0" />
+      <span className="font-bold tracking-tight text-nb-fg" style={{ fontSize: height * 0.72, lineHeight: 1 }}>
+        Zac
+      </span>
+    </span>
   );
 }

@@ -3,39 +3,40 @@
 @tailwind utilities;
 
 /*
- * The brand (the Nanobrowser brandbook). Primary #0073DC and sky #19C2FF on a pale sky canvas in light; a deep navy
- * canvas in dark. Text colours meet WCAG AA on the canvas, the surfaces and the cards. Fonts are the system's: sans for
- * the interface, and the system's serif for answers, as in Claude in Chrome's side panel.
+ * The brand: Zac, a glossy green slime. Slime greens on a pale goo-mist canvas in light; a deep swamp canvas in
+ * dark. The bright lime (`--nb-sky`) is decoration only: glows, selections and goo. Text colours meet WCAG AA on
+ * the canvas, the surfaces and the cards. Fonts are the system's: sans for the interface, and the system's serif
+ * for answers, as in Claude in Chrome's side panel.
  */
 :root {
-  --nb-canvas: 250 251 253;
-  --nb-bg: 255 255 255;
-  --nb-fg: 15 27 45;
-  --nb-muted: 91 107 130;
-  --nb-border: 214 227 240;
-  --nb-surface: 234 244 252;
-  --nb-accent: 0 115 220;
-  --nb-accent-strong: 0 95 184;
-  --nb-sky: 25 194 255;
-  --nb-link: 0 104 201;
+  --nb-canvas: 243 251 236;
+  --nb-bg: 253 255 250;
+  --nb-fg: 18 42 24;
+  --nb-muted: 88 112 90;
+  --nb-border: 198 230 186;
+  --nb-surface: 226 246 208;
+  --nb-accent: 18 134 48;
+  --nb-accent-strong: 13 110 38;
+  --nb-sky: 120 220 60;
+  --nb-link: 13 122 52;
   --nb-auto: 180 83 9;
-  --nb-shadow: 30 70 150;
+  --nb-shadow: 24 96 40;
   color-scheme: light;
 }
 
 .dark {
-  --nb-canvas: 10 18 32;
-  --nb-bg: 17 29 50;
-  --nb-fg: 238 244 255;
-  --nb-muted: 148 166 192;
-  --nb-border: 40 58 88;
-  --nb-surface: 26 42 69;
-  --nb-accent: 0 115 220;
-  --nb-accent-strong: 26 132 232;
-  --nb-sky: 25 194 255;
-  --nb-link: 92 176 255;
+  --nb-canvas: 7 19 10;
+  --nb-bg: 12 28 15;
+  --nb-fg: 233 249 235;
+  --nb-muted: 146 178 148;
+  --nb-border: 30 60 36;
+  --nb-surface: 18 42 23;
+  --nb-accent: 46 190 82;
+  --nb-accent-strong: 74 210 105;
+  --nb-sky: 140 230 70;
+  --nb-link: 102 226 138;
   --nb-auto: 251 191 36;
-  --nb-shadow: 0 8 24;
+  --nb-shadow: 0 12 4;
   color-scheme: dark;
 }
 
@@ -49,7 +50,7 @@ body {
   @apply bg-nb-canvas font-sans text-sm leading-normal text-nb-fg antialiased;
 }
 
-/* Checkboxes, radios and sliders in the brand's blue. */
+/* Checkboxes, radios and sliders in the brand's green. */
 input,
 progress {
   accent-color: rgb(var(--nb-accent));
@@ -65,33 +66,210 @@ h3 {
   @apply bg-nb-sky/30;
 }
 
-/* The brand's wave behind the welcome and microphone pages; a navy field in dark. */
+/* The goo field behind the welcome and microphone pages: soft slime blobs pooled on the canvas; a deep swamp
+   gradient in dark. The blobs drift, slowly, so the field feels alive without moving anything the user reads. */
 .nb-wave {
   background:
-    url('/brand/wave.jpg') center top / cover no-repeat fixed,
-    rgb(var(--nb-canvas));
+    radial-gradient(42% 30% at 12% 6%, rgb(var(--nb-sky) / 0.32), transparent 70%),
+    radial-gradient(38% 28% at 88% 14%, rgb(var(--nb-accent) / 0.26), transparent 70%),
+    radial-gradient(55% 42% at 50% 110%, rgb(var(--nb-accent) / 0.24), transparent 70%), rgb(var(--nb-canvas));
+  background-size:
+    130% 130%,
+    130% 130%,
+    130% 130%,
+    100% 100%;
+  animation: nb-kf-drift 26s ease-in-out infinite alternate;
 }
 .dark .nb-wave {
-  background: linear-gradient(140deg, #0b1730 0%, #0c1626 40%, #0a1220 70%, #0f1c34 100%) fixed;
+  background: linear-gradient(140deg, #07130a 0%, #081c0e 40%, #06120a 70%, #0a2412 100%) fixed;
+  animation: none;
 }
 
-/* The panel's new-chat page, after Gemini in Chrome's: the brand background's strongest blue band, turned upside down
-   and shrunk to 16 by 8 pixels so it spreads into a soft field, fills the lower 65% and fades in from the middle, under
-   the quick start and the composer; a blue glow at the bottom of the navy field in dark. */
+/* The panel's new-chat page: a pool of goo gathered at the bottom, under the quick start and the composer, fading
+   out towards the middle; a green glow at the bottom of the swamp in dark. The pool drifts while the page waits. */
 .nb-start {
   background:
-    linear-gradient(to bottom, #f6fcff 35%, rgb(246 252 255 / 0) 75%),
-    url('/brand/panel-wave.png') center bottom / 100% 65% no-repeat,
-    #f6fcff;
+    radial-gradient(62% 36% at 16% 104%, rgb(var(--nb-sky) / 0.42), transparent 70%),
+    radial-gradient(54% 32% at 86% 106%, rgb(var(--nb-accent) / 0.32), transparent 70%),
+    linear-gradient(to bottom, #f4fbef 30%, rgb(244 251 239 / 0) 78%), #f4fbef;
+  background-size:
+    135% 135%,
+    135% 135%,
+    100% 100%,
+    100% 100%;
+  animation: nb-kf-drift 18s ease-in-out infinite alternate;
 }
 .dark .nb-start {
-  background: radial-gradient(120% 45% at 30% 100%, rgb(0 115 220 / 0.25), transparent 70%), rgb(var(--nb-canvas));
+  background:
+    radial-gradient(120% 45% at 30% 100%, rgb(var(--nb-accent) / 0.3), transparent 70%), rgb(var(--nb-canvas));
+  animation: none;
 }
 
 /* The settings page's field: the plain canvas in light, as under the panel's conversation, so the forms read calmly
-   and the page matches the panel; a navy gradient in dark. */
+   and the page matches the panel; a swamp gradient in dark. */
 .dark .nb-field {
-  background: linear-gradient(140deg, #0b1730 0%, #0c1626 40%, #0a1220 70%, #0f1c34 100%) fixed;
+  background: linear-gradient(140deg, #07130a 0%, #081c0e 40%, #06120a 70%, #0a2412 100%) fixed;
+}
+
+/*
+ * Slime motion. Everything here is squash, stretch and wobble: the blob gives, overshoots a little, and settles.
+ * The reduced-motion rule below stills all of it.
+ */
+@keyframes nb-kf-drift {
+  from {
+    background-position:
+      0% 0%,
+      100% 0%,
+      50% 100%,
+      0 0;
+  }
+  to {
+    background-position:
+      14% 8%,
+      86% 10%,
+      42% 92%,
+      0 0;
+  }
+}
+
+@keyframes nb-kf-bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(-5px) scale(0.98, 1.03);
+  }
+  55% {
+    transform: translateY(0) scale(1.04, 0.94);
+  }
+  75% {
+    transform: translateY(-2px) scale(0.99, 1.01);
+  }
+}
+
+@keyframes nb-kf-squish {
+  0%,
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+  25% {
+    transform: scale(1.14, 0.8) translateY(1px);
+  }
+  50% {
+    transform: scale(0.92, 1.1) translateY(-3px);
+  }
+  70% {
+    transform: scale(1.05, 0.95) translateY(0);
+  }
+}
+
+@keyframes nb-kf-wobble {
+  0% {
+    transform: rotate(0deg) scale(1, 1);
+  }
+  25% {
+    transform: rotate(-4deg) scale(1.08, 0.9);
+  }
+  55% {
+    transform: rotate(3deg) scale(0.94, 1.07);
+  }
+  80% {
+    transform: rotate(-1.5deg) scale(1.02, 0.98);
+  }
+  100% {
+    transform: rotate(0deg) scale(1, 1);
+  }
+}
+
+@keyframes nb-kf-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.82, 0.9) translateY(7px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.03, 1.01) translateY(-1px);
+  }
+  78% {
+    transform: scale(0.99, 1) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1, 1) translateY(0);
+  }
+}
+
+@keyframes nb-kf-goo {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  35% {
+    transform: translateY(-3.5px) scale(0.9, 1.12);
+  }
+  60% {
+    transform: translateY(0.5px) scale(1.14, 0.82);
+  }
+}
+
+/* The mascot at rest on the new-chat page: a slow, breathing bob. */
+.nb-bob {
+  animation: nb-kf-bob 3.4s ease-in-out infinite;
+  transform-origin: 50% 88%;
+}
+
+/* The mascot while Zac works: an eager squash-and-stretch bounce. */
+.nb-squish {
+  animation: nb-kf-squish 0.95s ease-in-out infinite;
+  transform-origin: 50% 92%;
+}
+
+/* A playful wobble when the pointer reaches the mark. */
+.nb-wobble-hover:hover {
+  animation: nb-kf-wobble 0.6s ease-in-out;
+  transform-origin: 50% 85%;
+}
+
+/* Messages and cards arrive with a little pop, like a blob landing. */
+.nb-pop-in {
+  animation: nb-kf-pop 0.38s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  transform-origin: 50% 100%;
+}
+
+/* Buttons that give like slime when pressed, and spring back. */
+.nb-press {
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.8, 0.64, 1),
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.2s ease;
+}
+.nb-press:active {
+  transform: scale(0.9, 0.82);
+}
+
+/* Three goo drops that bounce in turn while Zac is thinking: the working indicator. */
+.nb-goo-dots {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 12px;
+}
+.nb-goo-dots > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgb(var(--nb-accent));
+  animation: nb-kf-goo 0.95s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.nb-goo-dots > span:nth-child(2) {
+  animation-delay: 0.14s;
+  background: rgb(var(--nb-sky));
+}
+.nb-goo-dots > span:nth-child(3) {
+  animation-delay: 0.28s;
 }
 
 /* Thin, quiet scrollbars in the narrow panel. */

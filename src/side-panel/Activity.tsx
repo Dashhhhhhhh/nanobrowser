@@ -7,7 +7,7 @@ import type { ToolRow } from '@src/ui/protocol';
 import { t } from '@src/ui/i18n';
 import type { MessageKey } from '@src/ui/i18n';
 import { activityLine, maskArgs } from './activity-label';
-import { ChevronIcon, SpinnerIcon } from '@src/ui/icons';
+import { ChevronIcon } from '@src/ui/icons';
 
 /** What a working run is doing: waiting for the model, running a tool, or waiting for the user's answer. */
 export type Phase = 'thinking' | 'working' | 'waiting';
@@ -72,7 +72,11 @@ export function Activity({ rows, phase, start, end }: { rows: ToolRow[]; phase?:
   const time = elapsed((phase ? now : (end ?? start)) - start);
   const status = phase ? (
     <>
-      <SpinnerIcon size={14} className="text-nb-link motion-safe:animate-spin" />
+      <span className="nb-goo-dots" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </span>
       <span>{t(PHASES[phase])}</span>
       <span className="tabular-nums opacity-60">{time}</span>
     </>

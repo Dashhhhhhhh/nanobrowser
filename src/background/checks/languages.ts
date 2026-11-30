@@ -58,8 +58,7 @@ defineCheck({
         panelTraditional: panelTW.body.includes('有什麼可以幫你的？'),
         answerLanguage: system.includes('Answer in Simplified Chinese'),
         promptStaysEnglish: system.includes('## Untrusted content'),
-        chromeStrings:
-          chrome.i18n.getMessage('extName') === 'Nanobrowser' && !!chrome.i18n.getMessage('menuAskAboutSelection'),
+        chromeStrings: chrome.i18n.getMessage('extName') === 'Zac' && !!chrome.i18n.getMessage('menuAskAboutSelection'),
         image,
       };
       if (Object.values(report).includes(false)) {
