@@ -332,6 +332,13 @@ h3 {
 .nb-markdown blockquote {
   @apply border-l-2 border-nb-sky pl-2 text-nb-muted;
 }
+/* A display formula wider than the panel scrolls sideways instead of breaking the layout. */
+.nb-markdown .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15em 0;
+}
+
 /* Tables: a rounded frame, a tinted header, lines between rows only. */
 .nb-table-frame {
   @apply overflow-x-auto rounded-lg border border-nb-border;
