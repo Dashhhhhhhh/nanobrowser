@@ -19,6 +19,7 @@ import { Guards } from './guards';
 import { contextThreshold, elisionChunk, hardLimit, planElision } from './elision';
 import { runCompaction, runShorten } from './compaction';
 import { attachmentBytes, attachmentParts, readAttachment } from './attachments';
+import { runCalculate } from './calculate';
 import { learnFrom, turnEffort } from './run';
 import type { ResolvedModel } from './run';
 import { allTools, DONE_TOOL, kindOf, PAGE_ACTIONS } from './tools';
@@ -1104,6 +1105,9 @@ export class AgentLoop {
         conversationId: this.options.conversationId,
         wrap: (text, source) => this.options.layer.wrap(text, source),
       });
+      outcome = { call, kind, text: r.text, isError: r.isError };
+    } else if (call.toolName === 'calculate') {
+      const r = runCalculate(args);
       outcome = { call, kind, text: r.text, isError: r.isError };
     } else if (this.options.tools.find(t => t.name === call.toolName)?.source === 'agent') {
       const r = this.options.agentTool

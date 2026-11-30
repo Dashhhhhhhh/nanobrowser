@@ -70,6 +70,10 @@ function toolGuide(tools: string[]): string {
   if (has('find'))
     lines.push('- find locates elements by role, name or text in the latest observation, without a full outline.');
   if (has('read')) lines.push('- read returns a page or an element as Markdown, for reading text.');
+  if (has('calculate'))
+    lines.push(
+      '- calculate evaluates an arithmetic expression exactly. Use it for every total, difference or percentage instead of working numbers out in your head.',
+    );
   if (has('fill_form')) lines.push('- fill_form sets several fields in order and can activate a submit control.');
   if (has('ask_user'))
     lines.push(
