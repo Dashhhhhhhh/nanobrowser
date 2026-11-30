@@ -43,7 +43,7 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
   defaultMode: 'ask',
   defaultModel: null,
-  reasoning: 'medium',
+  reasoning: 'low',
   turnCap: 100,
   customInstructions: '',
   theme: 'system',

@@ -13,7 +13,7 @@ import { snapshot } from './observe';
 import { sessionTabs } from './tabs';
 import { quote } from '../text';
 
-/** DOMContentLoaded plus network idle, capped at 5 s. */
+/** Ready at the load event, or network idle if it comes first, capped at 5 s. */
 const NAVIGATION_BUDGET_MS = 5_000;
 const NAVIGATION_TIMEOUT_MS = 30_000;
 
@@ -25,16 +25,28 @@ function parseUrl(url: string): string {
   }
 }
 
-/** Waits for Chrome's networkIdle lifecycle event of the main frame's next document, or the budget. */
+/**
+ * Waits until the main frame's next document is usable: its load event, or network idle if that comes first, or
+ * the budget. Network idle alone can take seconds on pages with trackers that never go quiet, and the document is
+ * readable at load, so load is enough; the receipt says which one it was.
+ */
 function trackReadiness(cdp: CdpPort, mainFrameId: () => string, start: number) {
   let idle = false;
+  let loaded = false;
   let wake: (() => void) | null = null;
   const off = cdp.on(
     'Page.lifecycleEvent',
     params => {
       const p = params as { frameId: string; name: string };
       if (p.frameId !== mainFrameId()) return;
-      if (p.name === 'init') idle = false;
+      if (p.name === 'init') {
+        idle = false;
+        loaded = false;
+      }
+      if (p.name === 'load') {
+        loaded = true;
+        wake?.();
+      }
       if (p.name === 'networkIdle') {
         idle = true;
         wake?.();
@@ -43,10 +55,11 @@ function trackReadiness(cdp: CdpPort, mainFrameId: () => string, start: number) 
     { sessionId: undefined },
   );
   return {
-    async wait(): Promise<'network idle' | 'budget'> {
+    async wait(): Promise<'network idle' | 'load' | 'budget'> {
       const left = NAVIGATION_BUDGET_MS - (performance.now() - start);
-      if (!idle && left > 0) await new Promise<void>(resolve => ((wake = resolve), setTimeout(resolve, left)));
-      return idle ? 'network idle' : 'budget';
+      if (!idle && !loaded && left > 0)
+        await new Promise<void>(resolve => ((wake = resolve), setTimeout(resolve, left)));
+      return idle ? 'network idle' : loaded ? 'load' : 'budget';
     },
     /** Removes the listener; called on every exit, a failed navigation included. */
     dispose: off,

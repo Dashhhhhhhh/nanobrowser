@@ -12,8 +12,8 @@ import { isSensitiveState } from '../perception/masking';
 import { dialogDetail, quote } from '../text';
 import { siteOf } from '../site';
 
-/** Settle: poll 100 ms; cap 1.5 s; 500 ms with no evidence and no request. */
-const POLL_MS = 100;
+/** Settle: poll 50 ms; cap 1.5 s; 500 ms with no evidence and no request. */
+const POLL_MS = 50;
 const CAP_MS = 1_500;
 const NAVIGATION_READY_MS = 5_000;
 /** How long the block is watched after settle when the only evidence is its own mutations. */
@@ -127,7 +127,9 @@ export class Evidence {
       }),
       cdp.on('Page.lifecycleEvent', params => {
         const p = params as { frameId: string; name: string };
-        if (p.frameId === topology.mainFrameId() && p.name === 'networkIdle') this.#idle = true;
+        // Load counts as ready, as in navigate: a document is readable at load, and network idle can lag seconds
+        // behind it on pages whose trackers never go quiet.
+        if (p.frameId === topology.mainFrameId() && (p.name === 'networkIdle' || p.name === 'load')) this.#idle = true;
       }),
       cdp.on('Page.javascriptDialogOpening', params => {
         this.#dialog ??= params as DialogInfo;
